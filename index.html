@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Maira — A Love Letter</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep:#3b0008;
+    --ember:#e91c63;
+    --gold:#ffcd3c;
+    --cream:#fff6ec;
+    --muted: rgba(255,255,255,0.92);
+    --radius:18px;
+    --card-w: 320px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0;font-family:'Playfair Display', Georgia, serif;background:
+    radial-gradient(1200px 600px at 10% 10%, rgba(255,200,200,0.06), transparent),
+    linear-gradient(180deg, var(--deep) 0%, #520017 40%, #8b1e2a 100%); color:var(--cream); overflow-x:hidden}
+  .wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px}
+  .card{width:100%;max-width:1150px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.06));
+    border-radius:22px;padding:22px;box-shadow:0 20px 60px rgba(0,0,0,0.6);backdrop-filter: blur(6px);position:relative;overflow:hidden}
+  h1{font-family:'Great Vibes', cursive;font-size:40px;margin:10px 0 6px 0;text-align:center;color:var(--gold);text-shadow:0 6px 18px rgba(0,0,0,0.45)}
+  .subtitle{color:var(--muted);margin-top:6px;font-size:14px;text-align:center}
+  nav.top-nav{display:flex;justify-content:center;gap:12px;margin-top:6px;margin-bottom:4px}
+  .btn{background:linear-gradient(90deg,var(--gold),#ffdc9a);border:none;padding:10px 16px;border-radius:14px;color:#3b0008;font-weight:700;cursor:pointer;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,0.25)}
+  main{margin-top:8px}
+  .panel{padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));box-shadow:0 10px 40px rgba(0,0,0,0.45);line-height:1.6}
+  footer{margin-top:12px;text-align:center;color:var(--muted)}
+
+  /* PAGE1 - split layout */
+  .split{display:flex;gap:20px;align-items:flex-start}
+  .left-col{width:45%}
+  .right-col{width:55%}
+  .letter p{margin:10px 0;color:var(--muted);font-size:16px}
+
+  /* flip cards (vertical list) */
+  .greetings-list{display:flex;flex-direction:column;gap:12px}
+  .flip-card{width:100%;perspective:900px}
+  .flip-inner{position:relative;width:100%;height:56px;transform-style:preserve-3d;transition:transform 700ms cubic-bezier(.2,.9,.2,1), box-shadow 300ms ease;border-radius:14px}
+  .flip-face{position:absolute;inset:0;display:flex;align-items:center;padding:12px 16px;border-radius:14px;backface-visibility:hidden;border:1px solid rgba(255,255,255,0.04);box-shadow:0 10px 30px rgba(0,0,0,0.25);cursor:pointer}
+  .front{background:linear-gradient(135deg, rgba(255,182,193,0.06), rgba(255,228,225,0.02));color:var(--cream);font-weight:700}
+  .back{background:linear-gradient(135deg, rgba(255,245,230,0.95), rgba(255,235,210,0.95));color:#3b0008;transform:rotateY(180deg);font-weight:700}
+  .flip-face:hover{filter:brightness(1.06)}
+  .flipped .flip-inner{transform: translateY(-8px) scale(1.03) rotateY(180deg)}
+  @keyframes popOnce {0%{transform:translateY(0) scale(1)}40%{transform:translateY(-10px) scale(1.05)}100%{transform:translateY(-8px) scale(1.03)}}
+  .pop-anim .flip-inner{animation: popOnce 480ms cubic-bezier(.2,.9,.2,1) forwards}
+
+  /* PAGE2 / PAGE3 themed grid */
+  .themed-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding-top:8px}
+  .theme-item{width:var(--card-w);min-height:220px;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 12px 36px rgba(0,0,0,0.45);transition:transform 300ms ease, box-shadow 300ms ease}
+  .theme-item:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 18px 48px rgba(0,0,0,0.55)}
+  .theme-img{width:100%;height:160px;object-fit:cover;display:block}
+  .theme-overlay{position:absolute;left:12px;right:12px;bottom:12px;background:linear-gradient(180deg, rgba(0,0,0,0.15), rgba(0,0,0,0.45));color:#fff;padding:10px;border-radius:10px;font-weight:600}
+  .theme-title{font-size:15px}
+  .theme-sub{font-size:13px;color:rgba(255,255,255,0.95);margin-top:6px;font-weight:500}
+
+  /* responsive */
+  @media (max-width:980px){
+    .split{flex-direction:column}
+    .left-col,.right-col{width:100%}
+    .theme-item{width:48%}
+  }
+  @media (max-width:600px){
+    .theme-item{width:100%}
+  }
+
+  /* floating hearts */
+  .hearts{position:absolute;inset:0;pointer-events:none}
+  .heart{position:absolute;width:18px;height:18px;background:rgba(233,28,99,0.18);transform:rotate(45deg);border-radius:4px;box-shadow:0 6px 18px rgba(155,28,44,0.12);opacity:0.95}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="hearts" id="hearts"></div>
+
+      <h1 id="pageHeading">Happy Birthday Maira</h1>
+      <div class="subtitle" id="subHeading">A small universe written for you.</div>
+
+      <main>
+        <section class="panel" id="pageContent"><!-- injected by JS --></section>
+      </main>
+
+      <nav style="display:flex;justify-content:center;gap:12px;margin-top:12px">
+        <button class="btn" id="prevBtn" style="display:none">← Previous</button>
+        <button class="btn" id="nextBtn">Next →</button>
+      </nav>
+
+      <footer>— Ali</footer>
+    </div>
+  </div>
+
+<script>
+/* === Assets: using Unsplash quick queries so you get themed images automatically.
+   If you prefer your own images, replace the URLs with your hosted image links. */
+const images = {
+  pizza: 'https://source.unsplash.com/600x400/?pizza,slice',
+  shake: 'https://source.unsplash.com/600x400/?milkshake,shake',
+  watch: 'https://source.unsplash.com/600x400/?watch,clock',
+  abaya: 'https://source.unsplash.com/600x400/?abaya,woman',
+  jar: 'https://source.unsplash.com/600x400/?jar,notes',
+  pen: 'https://source.unsplash.com/600x400/?pen,ballpoint',
+  plane: 'https://source.unsplash.com/600x400/?airplane,travel',
+  home: 'https://source.unsplash.com/600x400/?home,house',
+  ring: 'https://source.unsplash.com/600x400/?ring,engagement',
+  uk: 'https://source.unsplash.com/600x400/?london,uk,bridge',
+  heart: 'https://source.unsplash.com/600x400/?heart,love'
+};
+
+/* greetings front/back for page1 */
+const greetings = [
+  "Happy birthday Maira ♥","Happy birthday my Wife 💖","Happy birthday my Pagloo 💕","Happy birthday my Life partner 🌷",
+  "Happy birthday my Motti ❣","Happy birthday my Mottu ❤‍🔥","Happy birthday my Love 🤍","Happy birthday my Jan 💖",
+  "Happy birthday my Bestie 💜","Happy birthday my Sweetheart 💕","Happy birthday my Darling ❤","Happy birthday my Heart 🧡",
+  "Happy birthday my Queen ❤‍🔥","Happy birthday my Soulmate 🌝","Happy birthday my Jan e Man 🌚","Happy birthday my Dream 💝",
+  "Happy birthday my Life 💚","Happy birthday my Happiness 💞","Happy birthday Love of my Life 🌺","Happy birthday the Moon of my life 🌼",
+  "Happy birthday my Sunshine 🌸","Happy birthday my special One 🌹","Happy birthday My love, my Jan, My piyar, My Muhabat, My Maira ♥♥♥♥♥♥♥♥♥♥♥♥♥♥"
+];
+
+/* headings for pages */
+const headings = ["Happy Birthday Maira","Happy Birthday Aarrzzuuu","Happy Birthday Mottuu"];
+
+/* pages content array (HTML fragments) - Page1 kept as requested, Pages 2 & 3 themed */
+const pages = [];
+
+/* PAGE 1: Left = flip cards (greetings), Right = love letter */
+pages.push(`
+  <div class="split">
+    <div class="left-col">
+      <div class="greetings-list">
+        ${greetings.map((g,i)=>`
+          <div class="flip-card" data-index="${i}">
+            <div class="flip-inner">
+              <div class="flip-face front">${g}</div>
+              <div class="flip-face back">I love you ${g.replace('Happy birthday ','')}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="letter">
+        <p>Happy birthday to you, my dearest <strong>Mottu</strong>, my best friend, my soulmate! 🎉❣</p>
+        <p>You are the most loving, caring, and understanding person, and I will never forget the beautiful bond we share and the unforgettable memories we’ve created together. God bless you with happiness always. Enjoy your day to the fullest, and never stop smiling, my dear! 🌸💞</p>
+        <p>Your presence is the most precious treasure of my world. Every day I spend with you is a golden page in my life, a memory I will always cherish. Your face is the mirror where I see the full picture of my world. The sparkle in your eyes holds a whole new world for me, and the smile on your lips is the greatest joy in my heart.</p>
+        <p>Whenever I look at you, a nameless happiness fills my heart, like a dream turning into reality every moment. Your love is the greatest peace of my soul. Every moment with you becomes the most beautiful moment of my life.</p>
+        <p>Words will never be enough to describe what you mean to me, but know this: you are the greatest gift Allah has given me. I am so grateful to have you by my side, and my heart is forever yours. 💕❣</p>
+        <p>Happy Birthday once again, Maira! 🎉❣ Wishing you a day filled with laughter, joy, and countless blessings from Allah. 🖤💖</p>
+      </div>
+    </div>
+  </div>
+`);
+
+/* PAGE 2: Memories - each memory inside themed image + overlay text */
+pages.push(`
+  <div style="text-align:center;margin-bottom:10px"><h2 style="color:var(--gold);margin:0">Happy Birthday Aarrzzuuu 💕</h2></div>
+  <div class="themed-grid">
+    <!-- Chunk & Cheez -> pizza -->
+    <div class="theme-item">
+      <img class="theme-img" src="${images.pizza}" alt="Chunk & Cheez pizza">
+      <div class="theme-overlay">
+        <div class="theme-title">Chunk & Cheez — our last lunch</div>
+        <div class="theme-sub">That last lunch we shared — the one I never stopped thinking about. Every bite reminds me of your smile.</div>
+      </div>
+    </div>
+
+    <!-- Lotus shake -->
+    <div class="theme-item">
+      <img class="theme-img" src="${images.shake}" alt="Lotus shake">
+      <div class="theme-overlay">
+        <div class="theme-title">Lotus Shake — Dr Saucy</div>
+        <div class="theme-sub">Your favorite Lotus shake — and that half-drunk glass you kept close like treasure.</div>
+      </div>
+    </div>
+
+    <!-- Waiting (watch) -->
+    <div class="theme-item">
+      <img class="theme-img" src="${images.watch}" alt="Waiting at university">
+      <div class="theme-overlay">
+        <div class="theme-title">Waiting at University</div>
+        <div class="theme-sub">I waited for you, counting minutes like heartbeats — every second was for you.</div>
+      </div>
+    </div>
+
+    <!-- Abaya moment -->
+    <div class="theme-item">
+      <img class="theme-img" src="${images.abaya}" alt="Abaya moment">
+      <div class="theme-overlay">
+        <div class="theme-title">The Abaya Moment</div>
+        <div class="theme-sub">You wearing the abaya at my request — that memory is warm and precious to me.</div>
+      </div>
+    </div>
+
+    <!-- Tiny jar letters -->
+    <div class="theme-item">
+      <img class="theme-img" src="${images.jar}" alt="Tiny jar of letters">
+      <div class="theme-overlay">
+        <div class="theme-title">Tiny Jar of Letters</div>
+        <div class="theme-sub">The small bottle full of notes — every folded paper was a piece of my heart saved for you.</div>
+      </div>
+    </div>
+
+    <!-- Pen (lucky pen) -->
+    <div class="theme-item">
+      <img class="theme-img" src="${images.pen}" alt="Lucky pen">
+      <div class="theme-overlay">
+        <div class="theme-title">Ring & Lucky Pen</div>
+        <div class="theme-sub">The ring and your pen — simple things I keep with me, each a reminder of you.</div>
+      </div>
+    </div>
+  </div>
+`);
+
+/* PAGE 3: Future promises with themed images */
+pages.push(`
+  <div style="text-align:center;margin-bottom:10px"><h2 style="color:var(--gold);margin:0">Happy Birthday Mottuu 💗</h2></div>
+  <div class="themed-grid">
+    <!-- Travel (plane) -->
+    <div class="theme-item">
+      <img class="theme-img" src="${images.plane}" alt="Travel together">
+      <div class="theme-overlay">
+        <div class="theme-title">Travel the World</div>
+        <div class="theme-sub">We will travel, laugh, and make memories in every corner of the earth — together.</div>
+      </div>
+    </div>
+
+    <!-- Dream home -->
+    <div class="theme-item">
+      <img class="theme-img" src="${images.home}" alt="Dream home">
+      <div class="theme-overlay">
+        <div class="theme-title">Dream Home</div>
+        <div class="theme-sub">I’ll build a home where love lives in every corner and your smile warms every room.</div>
+      </div>
+    </div>
+
+    <!-- Ring / marriage -->
+    <div class="theme-item">
+      <img class="theme-img" src="${images.ring}" alt="Ring promise">
+      <div class="theme-overlay">
+        <div class="theme-title">Forever Commitment</div>
+        <div class="theme-sub">The ring will shine again — a promise of forever and a life shared hand in hand.</div>
+      </div>
+    </div>
+
+    <!-- UK dream -->
+    <div class="theme-item">
+      <img class="theme-img" src="${images.uk}" alt="UK dream">
+      <div class="theme-overlay">
+        <div class="theme-title">Our UK Dream</div>
+        <div class="theme-sub">A calm life in the UK: steady mornings, coffee for two, and built dreams with you.</div>
+      </div>
+    </div>
+
+    <!-- Eternal love -->
+    <div class="theme-item">
+      <img class="theme-img" src="${images.heart}" alt="Eternal love">
+      <div class="theme-overlay">
+        <div class="theme-title">Eternal Love</div>
+        <div class="theme-sub">I promise to love you in every tomorrow and every breath — you are my forever, Maira.</div>
+      </div>
+    </div>
+  </div>
+`);
+
+/* --- navigation & page rendering --- */
+let currentPage = 0;
+const pageContent = document.getElementById('pageContent');
+const pageHeading = document.getElementById('pageHeading');
+const subHeading = document.getElementById('subHeading');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+
+function showPage(i){
+  currentPage = i;
+  pageHeading.textContent = headings[i] || 'Happy Birthday';
+  // small subtitle tweak per page
+  subHeading.textContent = i===0 ? 'A small universe written for you.' : '';
+  pageContent.innerHTML = pages[i];
+  prevBtn.style.display = i===0 ? 'none' : 'inline-block';
+  nextBtn.style.display = i===pages.length-1 ? 'none' : 'inline-block';
+
+  // fade-in elements
+  setTimeout(()=> {
+    pageContent.querySelectorAll('.fade-in').forEach(el=> el.classList.add('show'));
+  }, 60);
+
+  // attach flip handlers on page1 cards
+  if(i===0){
+    document.querySelectorAll('.flip-card').forEach(card=>{
+      // remove previous listeners by cloning (safe approach)
+      const newCard = card.cloneNode(true);
+      card.parentNode.replaceChild(newCard, card);
+    });
+    document.querySelectorAll('.flip-card').forEach(card=>{
+      card.addEventListener('click', ()=>{
+        if(card.classList.contains('anim-lock')) return;
+        card.classList.add('anim-lock');
+        card.classList.toggle('flipped');
+        card.classList.add('pop-anim');
+        setTimeout(()=> card.classList.remove('pop-anim'), 520);
+        setTimeout(()=> card.classList.remove('anim-lock'), 720);
+      });
+    });
+  }
+}
+
+prevBtn.addEventListener('click', ()=> { if(currentPage>0) showPage(currentPage-1); });
+nextBtn.addEventListener('click', ()=> { if(currentPage<pages.length-1) showPage(currentPage+1); });
+
+showPage(0); // start at page 1
+
+/* floating hearts (decorative) */
+const heartsContainer = document.getElementById('hearts');
+function spawnHeart(){
+  const el = document.createElement('div'); el.className='heart';
+  const size = 10 + Math.random()*22; el.style.width=size+'px'; el.style.height=size+'px';
+  el.style.left = Math.random()*window.innerWidth+'px'; el.style.top = window.innerHeight+'px';
+  heartsContainer.appendChild(el);
+  el.animate([{transform:'translateY(0) rotate(45deg)', opacity:0.35},{transform:`translateY(-${400+Math.random()*500}px) rotate(45deg)`, opacity:0}], {duration:6000+Math.random()*4000, easing:'linear'});
+  setTimeout(()=> el.remove(), 11000);
+}
+setInterval(spawnHeart, 600);
+</script>
+</body>
+</html>
